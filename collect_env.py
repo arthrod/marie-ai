@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 from collections import namedtuple
+from security import safe_command
 
 try:
     import torch
@@ -51,8 +52,7 @@ SystemEnv = namedtuple(
 
 def run(command):
     """Returns (return-code, stdout, stderr)"""
-    p = subprocess.Popen(
-        command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True
+    p = safe_command.run(subprocess.Popen, command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True
     )
     raw_output, raw_err = p.communicate()
     rc = p.returncode

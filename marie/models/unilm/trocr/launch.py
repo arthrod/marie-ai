@@ -141,6 +141,7 @@ import sys
 import subprocess
 import os
 from argparse import ArgumentParser, REMAINDER
+from security import safe_command
 
 
 def parse_args():
@@ -246,7 +247,7 @@ def main():
 
         cmd.extend(args.training_script_args)
 
-        process = subprocess.Popen(cmd, env=current_env)
+        process = safe_command.run(subprocess.Popen, cmd, env=current_env)
         processes.append(process)
 
     for process in processes:
