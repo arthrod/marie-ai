@@ -4,13 +4,13 @@ from io import BytesIO
 from typing import Any, Dict, List, Tuple
 
 import matplotlib.pyplot as plt
-import requests
 from IPython.display import Markdown, display
 from marie.core.base.response.schema import Response
 from marie.core.img_utils import b64_2_img
 from marie.core.schema import ImageNode, MetadataMode, NodeWithScore
 from marie.core.utils import truncate_text
 from PIL import Image
+from security import safe_requests
 
 DEFAULT_THUMBNAIL_SIZE = (512, 512)
 DEFAULT_IMAGE_MATRIX = (3, 3)
@@ -124,7 +124,7 @@ def display_query_and_multimodal_response(
         img_node = scored_img_node.node
         image = None
         if img_node.image_url:
-            img_response = requests.get(img_node.image_url)
+            img_response = safe_requests.get(img_node.image_url)
             image = Image.open(BytesIO(img_response.content)).convert("RGB")
         elif img_node.image_path:
             image = Image.open(img_node.image_path).convert("RGB")

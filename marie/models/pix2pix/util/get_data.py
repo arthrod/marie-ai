@@ -1,11 +1,11 @@
 from __future__ import print_function
 import os
 import tarfile
-import requests
 from warnings import warn
 from zipfile import ZipFile
 from bs4 import BeautifulSoup
 from os.path import abspath, isdir, join, basename
+from security import safe_requests
 
 
 class GetData(object):
@@ -44,7 +44,7 @@ class GetData(object):
         return options
 
     def _present_options(self):
-        r = requests.get(self.url)
+        r = safe_requests.get(self.url)
         options = self._get_options(r)
         print('Options:\n')
         for i, o in enumerate(options):
@@ -61,7 +61,7 @@ class GetData(object):
         temp_save_path = join(save_path, base)
 
         with open(temp_save_path, "wb") as f:
-            r = requests.get(dataset_url)
+            r = safe_requests.get(dataset_url)
             f.write(r.content)
 
         if base.endswith('.tar.gz'):

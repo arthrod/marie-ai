@@ -31,6 +31,7 @@ from hubble.executor.requirements import (
     parse_requirement,
 )
 from hubble.utils.api_utils import get_base_url
+from security import safe_requests
 
 default_logger = logging.getLogger(__name__)
 
@@ -451,7 +452,7 @@ def download_with_resume(
         )
 
         try:
-            r = requests.get(url, stream=True, headers=resume_header)
+            r = safe_requests.get(url, stream=True, headers=resume_header)
         except requests.exceptions.RequestException as e:
             raise e
 

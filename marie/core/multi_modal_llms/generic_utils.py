@@ -3,9 +3,8 @@ import filetype
 import logging
 from typing import List, Optional, Sequence
 
-import requests
-
 from marie.core.schema import ImageDocument
+from security import safe_requests
 
 logger = logging.getLogger(__name__)
 
@@ -67,7 +66,7 @@ def image_documents_to_base64(
         ):  # Alternative path to the image, which is then encoded.
             image_encodings.append(encode_image(image_document.metadata["file_path"]))
         elif image_document.image_url:  # Image can also be pulled from the URL.
-            response = requests.get(image_document.image_url)
+            response = safe_requests.get(image_document.image_url)
             try:
                 image_encodings.append(
                     base64.b64encode(response.content).decode("utf-8")

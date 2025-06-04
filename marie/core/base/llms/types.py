@@ -16,7 +16,6 @@ from typing import (
 )
 
 import filetype
-import requests
 from typing_extensions import Self
 
 from marie.core.bridge.pydantic import (
@@ -31,6 +30,7 @@ from marie.core.bridge.pydantic import (
 )
 from marie.core.constants import DEFAULT_CONTEXT_WINDOW, DEFAULT_NUM_OUTPUTS
 from marie.core.schema import ImageDocument
+from security import safe_requests
 
 
 class MessageRole(str, Enum):
@@ -111,7 +111,7 @@ class ImageBlock(BaseModel):
             return BytesIO(img_bytes)
         elif self.url is not None:
             # load image from URL
-            response = requests.get(str(self.url))
+            response = safe_requests.get(str(self.url))
             img_bytes = response.content
             self._guess_mimetype(img_bytes)
             if as_base64:

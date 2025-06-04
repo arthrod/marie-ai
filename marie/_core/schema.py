@@ -42,6 +42,7 @@ from marie._core.bridge.pydantic import (
     model_serializer,
     model_validator,
 )
+from security import safe_requests
 
 DEFAULT_TEXT_NODE_TMPL = "{metadata_str}\n\n{content}"
 DEFAULT_METADATA_TMPL = "{key}: {value}"
@@ -429,10 +430,8 @@ class ImageNode(TextNode):
         elif self.image_path is not None:
             return self.image_path
         elif self.image_url is not None:
-            # load image from URL
-            import requests
 
-            response = requests.get(self.image_url)
+            response = safe_requests.get(self.image_url)
             return BytesIO(response.content)
         else:
             raise ValueError("No image found in node.")

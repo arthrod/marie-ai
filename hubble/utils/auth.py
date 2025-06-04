@@ -12,6 +12,7 @@ from hubble.client.session import HubbleAPISession
 from hubble.excepts import AuthenticationFailedError
 from hubble.utils.api_utils import get_base_url, get_json_from_response
 from hubble.utils.config import config
+from security import safe_requests
 
 JINA_LOGO = (
     'https://d2vchdhjlcm3i6.cloudfront.net/Company+Logo/Light/Company+logo_light.svg'
@@ -399,7 +400,7 @@ The function also requires `ipywidgets`.
             ),
         )
 
-        response = requests.get(url, stream=True)
+        response = safe_requests.get(url, stream=True)
 
         # iterate through response
         for line in response.iter_lines():

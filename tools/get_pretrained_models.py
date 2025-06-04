@@ -5,9 +5,9 @@ import tempfile
 import zipfile
 
 import gdown
-import requests
 from __init__ import ensure_exists, file_exists
 from huggingface_hub import snapshot_download
+from security import safe_requests
 
 __tmp_path__ = "/tmp/marie-ai/model_zoo"
 __assets_path__ = os.path.join(__tmp_path__, "assets")
@@ -53,7 +53,7 @@ def download_and_extract(url, directory, filename):
     else:
         # Download the file from the given URL
         print(f"Downloading {filename} to {directory}")
-        response = requests.get(url, stream=True)
+        response = safe_requests.get(url, stream=True)
         if response.status_code == 200:
             # prevent incomplete download file to be saved
             with tempfile.NamedTemporaryFile(delete=False) as f:

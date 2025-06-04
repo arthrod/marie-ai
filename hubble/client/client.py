@@ -7,6 +7,7 @@ import requests
 from ..utils.api_utils import get_json_from_response
 from .base import BaseClient
 from .endpoints import EndpointsV2
+from security import safe_requests
 
 
 class Client(BaseClient):
@@ -180,7 +181,7 @@ class Client(BaseClient):
         pbar = get_progressbar(disable=not show_progress)
 
         with pbar:
-            with requests.get(download_url, stream=True) as response:
+            with safe_requests.get(download_url, stream=True) as response:
                 total = int(response.headers.get('content-length'))
                 task = pbar.add_task(
                     'Downloading',

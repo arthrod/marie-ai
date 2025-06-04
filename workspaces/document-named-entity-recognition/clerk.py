@@ -18,12 +18,11 @@ import time
 import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
-
-import requests
 import xattr
 from gradio_client import Client, handle_file
 from jsonschema import ValidationError, validate
 from PIL import Image
+from security import safe_requests
 
 
 def get_version():
@@ -126,7 +125,7 @@ def save_response_to_file(image_path, response, debug):
 
 def load_json_schema(schema_path):
     if schema_path.startswith(('http://', 'https://')):
-        response = requests.get(schema_path)
+        response = safe_requests.get(schema_path)
         response.raise_for_status()
         return response.json()
     else:

@@ -1,12 +1,11 @@
 import io
 import os
 from urllib.request import urlopen
-
-import requests
 import soundfile as sf
 import torch
 from PIL import Image
 from transformers import AutoModelForCausalLM, AutoProcessor, GenerationConfig
+from security import safe_requests
 
 # Define model path
 model_path = "microsoft/Phi-4-multimodal-instruct"
@@ -37,7 +36,7 @@ prompt = f'{user_prompt}<|image_1|>What is shown in this image?{prompt_suffix}{a
 print(f'>>> Prompt\n{prompt}')
 
 # Download and open image
-image = Image.open(requests.get(image_url, stream=True).raw)
+image = Image.open(safe_requests.get(image_url, stream=True).raw)
 inputs = processor(text=prompt, images=image, return_tensors='pt').to('cuda:0')
 
 # Generate response

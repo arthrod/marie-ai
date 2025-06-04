@@ -27,7 +27,6 @@ from typing import (
 )
 
 import filetype
-import requests
 from dataclasses_json import DataClassJsonMixin
 from deprecated import deprecated
 from typing_extensions import Self
@@ -50,6 +49,7 @@ from marie.core.bridge.pydantic import (
 from marie.core.bridge.pydantic_core import CoreSchema
 from marie.core.instrumentation import DispatcherSpanMixin
 from marie.core.utils import SAMPLE_TEXT, truncate_text
+from security import safe_requests
 
 if TYPE_CHECKING:  # pragma: no cover
     from haystack.schema import Document as HaystackDocument  # type: ignore
@@ -819,10 +819,8 @@ class ImageNode(TextNode):
         elif self.image_path is not None:
             return self.image_path
         elif self.image_url is not None:
-            # load image from URL
-            import requests
 
-            response = requests.get(self.image_url)
+            response = safe_requests.get(self.image_url)
             return BytesIO(response.content)
         else:
             raise ValueError("No image found in node.")
@@ -1291,7 +1289,7 @@ class ImageDocument(Document):
             return BytesIO(img_bytes)
         elif self.image_resource.url is not None:
             # load image from URL
-            response = requests.get(str(self.image_resource.url))
+            response = safe_requests.get(str(self.image_resource.url))
             img_bytes = response.content
             if as_base64:
                 return BytesIO(base64.b64encode(img_bytes))
