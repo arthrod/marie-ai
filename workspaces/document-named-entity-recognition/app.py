@@ -217,7 +217,7 @@ def main():
             if st.session_state.extracted["extracted_text"] is not None:
                 extracted_text = st.session_state.extracted["extracted_text"]
 
-            env = Environment(loader=FileSystemLoader("templates"))
+            env = Environment(loader=FileSystemLoader("templates"), autoescape=True)
             template = env.get_template("inference_prompt.txt.j2")
             default_prompt = template.render(text=extracted_text)
             st.header("Prompt")
