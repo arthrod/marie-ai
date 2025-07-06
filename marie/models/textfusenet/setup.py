@@ -79,6 +79,7 @@ setup(
         "matplotlib",
         "tqdm>4.29.0",
         "tensorboard",
+        "defusedxml==0.7.1",
     ],
     extras_require={"all": ["shapely", "psutil"]},
     ext_modules=get_extensions(),

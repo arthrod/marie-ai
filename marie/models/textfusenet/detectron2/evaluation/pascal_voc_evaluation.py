@@ -5,7 +5,6 @@ import logging
 import numpy as np
 import os
 import tempfile
-import xml.etree.ElementTree as ET
 from collections import OrderedDict, defaultdict
 from functools import lru_cache
 import torch
@@ -14,6 +13,7 @@ from detectron2.data import MetadataCatalog
 from detectron2.utils import comm
 
 from .evaluator import DatasetEvaluator
+import defusedxml.ElementTree
 
 
 class PascalVOCDetectionEvaluator(DatasetEvaluator):
@@ -124,7 +124,7 @@ class PascalVOCDetectionEvaluator(DatasetEvaluator):
 @lru_cache(maxsize=None)
 def parse_rec(filename):
     """Parse a PASCAL VOC xml file."""
-    tree = ET.parse(filename)
+    tree = defusedxml.ElementTree.parse(filename)
     objects = []
     for obj in tree.findall("object"):
         obj_struct = {}

@@ -4,10 +4,10 @@
 from fvcore.common.file_io import PathManager
 import os
 import numpy as np
-import xml.etree.ElementTree as ET
 
 from detectron2.structures import BoxMode
 from detectron2.data import DatasetCatalog, MetadataCatalog
+import defusedxml.ElementTree
 
 
 __all__ = ["register_pascal_voc"]
@@ -38,7 +38,7 @@ def load_voc_instances(dirname: str, split: str):
         anno_file = os.path.join(dirname, "Annotations", fileid + ".xml")
         jpeg_file = os.path.join(dirname, "JPEGImages", fileid + ".jpg")
 
-        tree = ET.parse(anno_file)
+        tree = defusedxml.ElementTree.parse(anno_file)
 
         r = {
             "file_name": jpeg_file,
