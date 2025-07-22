@@ -4,7 +4,6 @@ import copy
 import itertools
 import logging
 import numpy as np
-import pickle
 import torch.utils.data
 from fvcore.common.file_io import PathManager
 from tabulate import tabulate
@@ -20,6 +19,7 @@ from .catalog import DatasetCatalog, MetadataCatalog
 from .common import DatasetFromList, MapDataset
 from .dataset_mapper import DatasetMapper
 from .detection_utils import check_metadata_consistency
+import fickling
 
 """
 This file contains the default logic to build a dataloader for training or testing.
@@ -114,7 +114,7 @@ def load_proposals_into_dataset(dataset_dicts, proposal_file):
     logger.info("Loading proposals from: {}".format(proposal_file))
 
     with PathManager.open(proposal_file, "rb") as f:
-        proposals = pickle.load(f, encoding="latin1")
+        proposals = fickling.load(f, encoding="latin1")
 
     # Rename the key names in D1 proposal files
     rename_keys = {"indexes": "ids", "scores": "objectness_logits"}

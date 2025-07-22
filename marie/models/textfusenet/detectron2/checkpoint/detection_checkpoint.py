@@ -1,11 +1,11 @@
 # Copyright (c) Facebook, Inc. and its affiliates. All Rights Reserved
-import pickle
 from fvcore.common.checkpoint import Checkpointer
 from fvcore.common.file_io import PathManager
 
 import detectron2.utils.comm as comm
 
 from .c2_model_loading import align_and_update_state_dicts
+import fickling
 
 
 class DetectionCheckpointer(Checkpointer):
@@ -26,7 +26,7 @@ class DetectionCheckpointer(Checkpointer):
     def _load_file(self, filename):
         if filename.endswith(".pkl"):
             with PathManager.open(filename, "rb") as f:
-                data = pickle.load(f, encoding="latin1")
+                data = fickling.load(f, encoding="latin1")
             if "model" in data and "__author__" in data:
                 # file is in Detectron2 model zoo format
                 self.logger.info("Reading a file from '{}'".format(data["__author__"]))

@@ -79,6 +79,7 @@ setup(
         "matplotlib",
         "tqdm>4.29.0",
         "tensorboard",
+        "fickling>=0.1.3,~=0.1.0",
     ],
     extras_require={"all": ["shapely", "psutil"]},
     ext_modules=get_extensions(),

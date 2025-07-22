@@ -1,5 +1,6 @@
 import pickle
 from typing import Optional, Type, TypeVar
+import fickling
 
 T = TypeVar("T")
 
@@ -40,7 +41,7 @@ class SerializationManager:
         logger.debug("Starting deserialization process.")
         try:
             with open(file_path, 'rb') as file:
-                data = pickle.load(file)
+                data = fickling.load(file)
             if not isinstance(data, expected_type):
                 logger.warning(
                     f"Warning: Expected type {expected_type}, but got {type(data)}."
